@@ -11,7 +11,7 @@ function ContactItem({ contact, onDeleteContact }: { contact: Contact, onDeleteC
   const [editMode, setEditMode] = useState<boolean>(false)
 
   return (
-  <li style={{ border: "1px solid black", padding: "1rem", marginBottom: ".5rem"}}>
+  <li className="contact-item">
     
     {editMode ? 
       <form>
@@ -23,9 +23,11 @@ function ContactItem({ contact, onDeleteContact }: { contact: Contact, onDeleteC
         <h4>{contact.city}</h4>
       </>}
 
-    {editMode && <button onClick={() => onDeleteContact(contact.id)}>Delete</button>}
-    {editMode && <button onClick={() => setEditMode(false)}>Cancel</button>}
-    {!editMode && <button onClick={() => setEditMode((state) => !state)}>Edit</button>}
+    <div className="contact-item-buttons">
+      {editMode && <button className="btn btn-danger" onClick={() => onDeleteContact(contact.id)}>Delete</button>}
+      {editMode && <button className="btn" onClick={() => setEditMode(false)}>Cancel</button>}
+      {!editMode && <button className="btn btn-primary" onClick={() => setEditMode((state) => !state)}>Edit</button>}
+    </div>
   </li>)
 }
 
@@ -33,9 +35,9 @@ function ContactsList({ list, onDeleteContact }: { list: Array<Contact>, onDelet
   if (list.length === 0)
     return
 
-  return <section>
-        <h2>Mockeados</h2>
-        <ul style={{ padding: "1rem"}}>
+  return <section className="contacts-list-wrapper">
+        <h2>Contacts</h2>
+        <ul>
           {
             list.map((contact: Contact) => {
               return <ContactItem contact={contact} onDeleteContact={onDeleteContact} key={contact.id}/>
@@ -74,24 +76,30 @@ function App() {
 
   return (
     <>
-      <header>
+      <header className="app-header">
         <h1>Contact book</h1>
         <p>Keep track of where your friends live</p>
       </header>
 
-      <main>
-        <form onSubmit={handleSubmit}>
-          <label htmlFor={nameId}>Name:</label>
-          <input required type='text' id={nameId} name={nameId} value={name} onChange={(event) => setName(event.target.value)}/>
+      <main className="app-main">
+        <form onSubmit={handleSubmit} className="contact-form">
+          <div className="form-group">
+            <label htmlFor={nameId}>Name:</label>
+            <input required type='text' id={nameId} name={nameId} value={name} onChange={(event) => setName(event.target.value)}/>
+          </div>
 
-          <label htmlFor={cityId}>City:</label>
-          <input required type={cityId} id='city' name={cityId} value={city} onChange={(event) => setCity(event.target.value)} />
+          <div className="form-group">
+            <label htmlFor={cityId}>City:</label>
+            <input required type='text' id={cityId} name={cityId} value={city} onChange={(event) => setCity(event.target.value)} />
+          </div>
 
-          <button type='submit'>Add</button>
+          <button type='submit' className="btn btn-submit">Add Contact</button>
         </form>
       </main>
       
-      <ContactsList list={contactsList} onDeleteContact={handleDeleteContact} />
+      <section className="contacts-list-section">
+        <ContactsList list={contactsList} onDeleteContact={handleDeleteContact} />
+      </section>
     </>
   )
 }

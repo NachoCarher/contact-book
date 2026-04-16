@@ -1,0 +1,224 @@
+/* Design System based on Airbnb */
+
+@import url('https://fonts.googleapis.com/css2?family=Circular:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Primary Colors */
+  --palette-bg-primary-core: #ff385c; /* Rausch Red */
+  --palette-text-primary: #222222; /* Near Black */
+  --palette-bg-white: #ffffff; /* Pure White */
+  
+  /* Border & Secondary */
+  --palette-border: #c1c1c1; /* Border Gray */
+  --palette-text-secondary: #6a6a6a; /* Secondary Gray */
+  --palette-text-error: #c13515; /* Error Red */
+  --palette-surface-light: #f2f2f2; /* Light Surface */
+  
+  /* Shadows */
+  --shadow-card: rgba(0, 0, 0, 0.02) 0px 0px 0px 1px, rgba(0, 0, 0, 0.04) 0px 2px 6px, rgba(0, 0, 0, 0.1) 0px 4px 8px;
+  --shadow-hover: rgba(0, 0, 0, 0.08) 0px 4px 12px;
+  
+  /* Typography */
+  --font-family: 'Circular', -apple-system, system-ui, Roboto, 'Helvetica Neue', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: var(--palette-text-primary);
+}
+
+body {
+  font-family: var(--font-family);
+  line-height: 1.4;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family);
+  color: var(--palette-text-primary);
+  margin: 0;
+}
+
+/* Focus visible for accessibility */
+button:focus-visible,
+input:focus-visible {
+  outline: none;
+}
+
+input:focus-visible {
+  border-color: var(--palette-bg-primary-core);
+  box-shadow: var(--shadow-hover);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Header */
+.app-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--palette-border);
+  padding: 24px 32px;
+  box-shadow: var(--shadow-card);
+}
+
+.app-header h1 {
+  color: var(--palette-bg-primary-core);
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.app-header p {
+  color: var(--palette-text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Main Form */
+.app-main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: var(--palette-text-primary);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.form-group input {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--palette-border);
+  font-size: 16px;
+  font-family: var(--font-family);
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: var(--palette-bg-primary-core);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Button Styles */
+.btn {
+  background-color: var(--palette-text-primary);
+  color: #ffffff;
+  padding: 8px 24px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-family);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background-color: var(--palette-bg-primary-core);
+}
+
+.btn-danger {
+  background-color: var(--palette-text-error);
+}
+
+.btn-submit {
+  margin-top: 8px;
+  background-color: var(--palette-bg-primary-core);
+}
+
+/* Contacts List */
+.contacts-list-section {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 32px 32px 32px;
+}
+
+.contacts-list-wrapper {
+  margin-top: 32px;
+}
+
+.contacts-list-wrapper h2 {
+  color: var(--palette-text-primary);
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 24px 0;
+}
+
+.contacts-list-wrapper ul {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+
+/* Contact Item */
+.contact-item {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease;
+  list-style: none;
+}
+
+.contact-item:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.contact-item h3 {
+  color: var(--palette-text-primary);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.44px;
+}
+
+.contact-item h4 {
+  color: var(--palette-text-secondary);
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.contact-item-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
