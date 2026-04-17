@@ -8,16 +8,18 @@ function ContactsList() {
   if (contactsList.length === 0)
     return
 
-  return <section className="contacts-list-wrapper">
-        <h2>Contacts</h2>
-        <ul>
-          {
-            contactsList.map((contact: Contact) => {
-              return <ContactItem contact={contact} key={contact.id} />
-            })
-          }
-        </ul>
-      </section>
+  return (
+    <article className="contacts-list-wrapper">
+      <h2>Contacts</h2>
+      <ul>
+        {
+          contactsList.map((contact: Contact) => {
+            return <ContactItem contact={contact} key={contact.id} />
+          })
+        }
+      </ul>
+    </article>
+  )
 }
 
 export { ContactsList }
