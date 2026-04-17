@@ -3,7 +3,6 @@ import type { Contact } from "./contact.types"
 import { useContactsStore } from "./stores/useContactsStore"
 import { useContactForm } from "./hooks/useContactForm"
 
-
 function ContactItem({ contact }: { contact: Contact }) {
   const [editMode, setEditMode] = useState<boolean>(false)
   const { removeContact, editContact } = useContactsStore()
@@ -58,15 +57,17 @@ function ContactItem({ contact }: { contact: Contact }) {
   </li>)
 }
 
-function ContactsList({ list }: { list: Array<Contact> }) {
-  if (list.length === 0)
+function ContactsList() {
+  const { contactsList } = useContactsStore()
+
+  if (contactsList.length === 0)
     return
 
   return <section className="contacts-list-wrapper">
         <h2>Contacts</h2>
         <ul>
           {
-            list.map((contact: Contact) => {
+            contactsList.map((contact: Contact) => {
               return <ContactItem contact={contact} key={contact.id} />
             })
           }

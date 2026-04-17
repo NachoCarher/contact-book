@@ -7,7 +7,7 @@ import { useContactForm } from './hooks/useContactForm'
 
 function App() {
   const count: RefObject<number> = useRef<number>(1)
-  const { contactsList, addContact } = useContactsStore()
+  const { addContact } = useContactsStore()
   const { name, city, setName, setCity } = useContactForm(null)
   const nameId: string = useId()
   const cityId: string = useId()
@@ -53,7 +53,7 @@ function App() {
       </main>
       
       <section className="contacts-list-section">
-        <ContactsList list={contactsList} />
+        <ContactsList />
       </section>
     </>
   )
