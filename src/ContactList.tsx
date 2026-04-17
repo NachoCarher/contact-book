@@ -1,10 +1,12 @@
 import { useId, useState } from "react"
 import type { Contact } from "./contact.types"
+import { useContactsStore } from "./stores/useContactsStore"
 
-function ContactItem({ contact, onDeleteContact, onEditContact }: { contact: Contact, onDeleteContact: (id: number | null | undefined) => void, onEditContact: (contact: Contact) => void  }) {
+function ContactItem({ contact }: { contact: Contact }) {
   const [editMode, setEditMode] = useState<boolean>(false)
   const nameId: string = useId()
   const cityId: string = useId()
+  const { removeContact, editContact } = useContactsStore()
 
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -19,10 +21,15 @@ function ContactItem({ contact, onDeleteContact, onEditContact }: { contact: Con
         city: (newCity !== contact.city && newCity !== "") ? newCity : contact.city
       }
 
-      onEditContact(newContact)
+      editContact(newContact)
     }
 
     setEditMode(false)
+  }
+
+  function handleDeleteContact(id: number | null | undefined) {
+    if (id)
+      removeContact(id)
   }
 
   return (
@@ -49,14 +56,14 @@ function ContactItem({ contact, onDeleteContact, onEditContact }: { contact: Con
       </>}
 
     <div className="contact-item-buttons">
-      {editMode && <button className="btn btn-danger" onClick={() => onDeleteContact(contact.id)}>Delete</button>}
+      {editMode && <button className="btn btn-danger" onClick={() => handleDeleteContact(contact.id)}>Delete</button>}
       {editMode && <button className="btn" onClick={() => setEditMode(false)}>Cancel</button>}
       {!editMode && <button className="btn btn-primary" onClick={() => setEditMode((state) => !state)}>Edit</button>}
     </div>
   </li>)
 }
 
-function ContactsList({ list, onDeleteContact, onEditContact }: { list: Array<Contact>, onDeleteContact: (id: number | null | undefined) => void, onEditContact: (contact: Contact) => void }) {
+function ContactsList({ list }: { list: Array<Contact> }) {
   if (list.length === 0)
     return
 
@@ -65,7 +72,7 @@ function ContactsList({ list, onDeleteContact, onEditContact }: { list: Array<Co
         <ul>
           {
             list.map((contact: Contact) => {
-              return <ContactItem contact={contact} onDeleteContact={onDeleteContact} key={contact.id} onEditContact={onEditContact}/>
+              return <ContactItem contact={contact} key={contact.id} />
             })
           }
         </ul>

@@ -1,12 +1,27 @@
-import { useId } from 'react'
+import { useId, useRef, type RefObject } from 'react'
 import './App.css'
 import { ContactsList } from './ContactList'
-import useContacts from './hooks/useContacts'
+import type { Contact } from './contact.types'
+import { useContactsStore } from "./stores/useContactsStore"
 
 function App() {
-  const { name, city, contactsList, handleSubmit, setName, setCity, handleDeleteContact, handleEditContact } = useContacts()
   const nameId: string = useId()
   const cityId: string = useId()
+  const count: RefObject<number> = useRef<number>(1)
+  const { contactsList, addContact } = useContactsStore()
+
+  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>): void {
+    event.preventDefault()
+    const form = new FormData(event.target)
+
+    const name = form.get(nameId)?.toString().trim()
+    const city = form.get(cityId)?.toString().trim()
+    const contact: Contact = {name: name, city: city, id: count.current}
+
+    count.current++
+
+    addContact(contact)
+  }
 
   return (
     <>
@@ -19,12 +34,12 @@ function App() {
         <form onSubmit={handleSubmit} className="contact-form">
           <div className="form-group">
             <label htmlFor={nameId}>Name:</label>
-            <input required type='text' id={nameId} name={nameId} value={name} onChange={(event) => setName(event.target.value)}/>
+            <input required type='text' id={nameId} name={nameId} />
           </div>
 
           <div className="form-group">
             <label htmlFor={cityId}>City:</label>
-            <input required type='text' id={cityId} name={cityId} value={city} onChange={(event) => setCity(event.target.value)} />
+            <input required type='text' id={cityId} name={cityId} />
           </div>
 
           <button type='submit' className="btn btn-submit">Add Contact</button>
@@ -32,7 +47,7 @@ function App() {
       </main>
       
       <section className="contacts-list-section">
-        <ContactsList list={contactsList} onDeleteContact={handleDeleteContact} onEditContact={handleEditContact} />
+        <ContactsList list={contactsList} />
       </section>
     </>
   )
