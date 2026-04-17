@@ -1,0 +1,4 @@
+export const CONTACT_CONSTRAINTS = {
+  NAME_MAX_LENGTH: 50,
+  CITY_MAX_LENGTH: 50,
+}

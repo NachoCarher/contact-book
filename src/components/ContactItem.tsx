@@ -1,9 +1,10 @@
-import { useId, useState, type ChangeEvent } from "react"
-import type { Contact } from "./contact.types"
-import { useContactsStore } from "./stores/useContactsStore"
-import { useContactForm } from "./hooks/useContactForm"
+import { useState, useId, type ChangeEvent } from "react"
+import type { Contact } from "../contact.types"
+import { useContactForm } from "../hooks/useContactForm"
+import { useContactsStore } from "../stores/useContactsStore"
+import { CONTACT_CONSTRAINTS } from "../utils/constants"
 
-function ContactItem({ contact }: { contact: Contact }) {
+export function ContactItem({ contact }: { contact: Contact }) {
   const [editMode, setEditMode] = useState<boolean>(false)
   const { removeContact, editContact } = useContactsStore()
   const { name, city, setName, setCity } = useContactForm(contact)
@@ -33,12 +34,12 @@ function ContactItem({ contact }: { contact: Contact }) {
       <form onSubmit={handleSubmit}>
         <div className="form-group">
             <label htmlFor={nameId}>Name:</label>
-            <input type='text' id={nameId} name={nameId} value={name} onChange={(event: ChangeEvent<HTMLInputElement>) => setName(event.target.value)} />
+            <input maxLength={CONTACT_CONSTRAINTS.NAME_MAX_LENGTH } type='text' id={nameId} name={nameId} value={name} onChange={(event: ChangeEvent<HTMLInputElement>) => setName(event.target.value)} />
           </div>
 
           <div className="form-group">
             <label htmlFor={cityId}>City:</label>
-            <input type='text' id={cityId} name={cityId} value={city} onChange={(event: ChangeEvent<HTMLInputElement>) => setCity(event.target.value)} />
+            <input maxLength={CONTACT_CONSTRAINTS.CITY_MAX_LENGTH} type='text' id={cityId} name={cityId} value={city} onChange={(event: ChangeEvent<HTMLInputElement>) => setCity(event.target.value)} />
           </div>
 
           <button type='submit' className="btn btn-submit">Save</button>
@@ -56,23 +57,3 @@ function ContactItem({ contact }: { contact: Contact }) {
     </div>
   </li>)
 }
-
-function ContactsList() {
-  const { contactsList } = useContactsStore()
-
-  if (contactsList.length === 0)
-    return
-
-  return <section className="contacts-list-wrapper">
-        <h2>Contacts</h2>
-        <ul>
-          {
-            contactsList.map((contact: Contact) => {
-              return <ContactItem contact={contact} key={contact.id} />
-            })
-          }
-        </ul>
-      </section>
-}
-
-export { ContactsList }
