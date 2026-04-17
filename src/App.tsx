@@ -1,58 +1,13 @@
 import { useId, useRef, useState, type RefObject } from 'react'
 import './App.css'
-
-type Contact = {
-  name: string | null | undefined,
-  city: string | null | undefined,
-  id: number | null | undefined
-}
-
-function ContactItem({ contact, onDeleteContact }: { contact: Contact, onDeleteContact: (id: number | null | undefined) => void }) {
-  const [editMode, setEditMode] = useState<boolean>(false)
-
-  return (
-  <li className="contact-item">
-    
-    {editMode ? 
-      <form>
-        {/* formulario para editar nombre y ciudad */}
-      </form>
-      :
-      <>
-        <h3>{contact.name} (#{contact.id})</h3>
-        <h4>{contact.city}</h4>
-      </>}
-
-    <div className="contact-item-buttons">
-      {editMode && <button className="btn btn-danger" onClick={() => onDeleteContact(contact.id)}>Delete</button>}
-      {editMode && <button className="btn" onClick={() => setEditMode(false)}>Cancel</button>}
-      {!editMode && <button className="btn btn-primary" onClick={() => setEditMode((state) => !state)}>Edit</button>}
-    </div>
-  </li>)
-}
-
-function ContactsList({ list, onDeleteContact }: { list: Array<Contact>, onDeleteContact: (id: number | null | undefined) => void }) {
-  if (list.length === 0)
-    return
-
-  return <section className="contacts-list-wrapper">
-        <h2>Contacts</h2>
-        <ul>
-          {
-            list.map((contact: Contact) => {
-              return <ContactItem contact={contact} onDeleteContact={onDeleteContact} key={contact.id}/>
-            })
-          }
-        </ul>
-      </section>
-}
+import type { Contact } from './contact.types'
+import { ContactsList } from './ContactList'
 
 function App() {
   const [contactsList, setContactsList] = useState<Array<Contact>>([])
   const count: RefObject<number> = useRef<number>(1)
   const [name, setName] = useState<string>("")
   const [city, setCity] = useState<string>("")
-
 
   const nameId: string = useId()
   const cityId: string = useId()
@@ -72,6 +27,17 @@ function App() {
   function handleDeleteContact(id: number | null | undefined) {
     if (id)
       setContactsList(contactsList.filter((el) => el.id !== id))
+  }
+
+  function handleEditContact(editedContact: Contact) {
+    const listWithUpdatedContact: Contact[] = contactsList.map((contact) => {
+      if (contact.id === editedContact.id)
+        return editedContact
+      else
+        return contact
+    })
+
+    setContactsList(listWithUpdatedContact)
   }
 
   return (
@@ -98,7 +64,7 @@ function App() {
       </main>
       
       <section className="contacts-list-section">
-        <ContactsList list={contactsList} onDeleteContact={handleDeleteContact} />
+        <ContactsList list={contactsList} onDeleteContact={handleDeleteContact} onEditContact={handleEditContact} />
       </section>
     </>
   )
