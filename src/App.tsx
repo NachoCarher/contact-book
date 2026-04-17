@@ -1,4 +1,4 @@
-import { useRef, type ChangeEvent, type RefObject, type SubmitEvent} from 'react'
+import { useId, useRef, type ChangeEvent, type RefObject, type SubmitEvent} from 'react'
 import './App.css'
 import { ContactsList } from './ContactList'
 import type { Contact } from './contact.types'
@@ -8,7 +8,9 @@ import { useContactForm } from './hooks/useContactForm'
 function App() {
   const count: RefObject<number> = useRef<number>(1)
   const { contactsList, addContact } = useContactsStore()
-  const { name, city, nameId, cityId, setName, setCity } = useContactForm(null)
+  const { name, city, setName, setCity } = useContactForm(null)
+  const nameId: string = useId()
+  const cityId: string = useId()
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>): void {
     event.preventDefault()

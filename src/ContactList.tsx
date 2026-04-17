@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react"
+import { useId, useState, type ChangeEvent } from "react"
 import type { Contact } from "./contact.types"
 import { useContactsStore } from "./stores/useContactsStore"
 import { useContactForm } from "./hooks/useContactForm"
@@ -7,7 +7,9 @@ import { useContactForm } from "./hooks/useContactForm"
 function ContactItem({ contact }: { contact: Contact }) {
   const [editMode, setEditMode] = useState<boolean>(false)
   const { removeContact, editContact } = useContactsStore()
-  const { name, city, nameId, cityId, setName, setCity } = useContactForm(contact)
+  const { name, city, setName, setCity } = useContactForm(contact)
+  const nameId: string = useId()
+  const cityId: string = useId()
 
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
