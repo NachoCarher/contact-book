@@ -1,5 +1,5 @@
 export type Contact = {
-  name: string | null | undefined,
-  city: string | null | undefined,
-  id: number | null | undefined
+  name: string,
+  city: string,
+  id: number
 }

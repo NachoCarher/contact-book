@@ -8,7 +8,7 @@ import { useContactForm } from './hooks/useContactForm'
 function App() {
   const count: RefObject<number> = useRef<number>(1)
   const { contactsList, addContact } = useContactsStore()
-  const { name, city, nameId, cityId, setName, setCity } = useContactForm({ name: null, city: null, id: null })
+  const { name, city, nameId, cityId, setName, setCity } = useContactForm(null)
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>): void {
     event.preventDefault()

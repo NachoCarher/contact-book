@@ -12,7 +12,7 @@ function ContactItem({ contact }: { contact: Contact }) {
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
 
-    if (name || city) {
+    if (name && city) {
       const newContact: Contact = {
         id: contact.id,
         name: (name !== contact.name && name !== "") ? name : contact.name,

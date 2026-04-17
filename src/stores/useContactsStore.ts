@@ -3,16 +3,21 @@ import type { Contact } from "../contact.types"
 
 interface ContactState {
   contactsList: Array<Contact>
-  removeContact: (contactId: number) => void,
+  removeContact: (contactId: number | null) => void,
   addContact: (newContact: Contact) => void,
   editContact: (editedContact: Contact) => void,
 }
 
 export const useContactsStore = create<ContactState>((set) => ({
   contactsList: [],
-  removeContact: (contactId) => set((state) => ({
-    contactsList: state.contactsList.filter((cont: Contact) => cont.id !== contactId)
-  })),
+  removeContact: (contactId) => set((state) => {
+    if (contactId)
+      return {
+        contactsList: state.contactsList.filter((cont: Contact) => cont.id !== contactId)
+      }
+    else
+      return {}
+  }),
   addContact: (newContact) => set((state) => ({
     contactsList: [...state.contactsList, newContact]
   })),
