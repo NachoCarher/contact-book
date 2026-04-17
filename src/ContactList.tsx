@@ -25,11 +25,6 @@ function ContactItem({ contact }: { contact: Contact }) {
     setEditMode(false)
   }
 
-  function handleDeleteContact(id: number | null | undefined) {
-    if (id)
-      removeContact(id)
-  }
-
   return (
   <li className="contact-item">
     
@@ -54,7 +49,7 @@ function ContactItem({ contact }: { contact: Contact }) {
       </>}
 
     <div className="contact-item-buttons">
-      {editMode && <button className="btn btn-danger" onClick={() => handleDeleteContact(contact.id)}>Delete</button>}
+      {editMode && <button className="btn btn-danger" onClick={() => removeContact(contact.id)}>Delete</button>}
       {editMode && <button className="btn" onClick={() => setEditMode(false)}>Cancel</button>}
       {!editMode && <button className="btn btn-primary" onClick={() => setEditMode((state) => !state)}>Edit</button>}
     </div>
