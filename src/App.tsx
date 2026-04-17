@@ -1,26 +1,30 @@
-import { useId, useRef, type RefObject } from 'react'
+import { useRef, type ChangeEvent, type RefObject, type SubmitEvent} from 'react'
 import './App.css'
 import { ContactsList } from './ContactList'
 import type { Contact } from './contact.types'
 import { useContactsStore } from "./stores/useContactsStore"
+import { useContactForm } from './hooks/useContactForm'
 
 function App() {
-  const nameId: string = useId()
-  const cityId: string = useId()
   const count: RefObject<number> = useRef<number>(1)
   const { contactsList, addContact } = useContactsStore()
+  const { name, city, nameId, cityId, setName, setCity } = useContactForm({ name: null, city: null, id: null })
 
-  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>): void {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>): void {
     event.preventDefault()
-    const form = new FormData(event.target)
+    
+    if (name && city) {
+      const newContact: Contact = {
+        id: count.current,
+        name: name,
+        city: city
+      }
 
-    const name = form.get(nameId)?.toString().trim()
-    const city = form.get(cityId)?.toString().trim()
-    const contact: Contact = {name: name, city: city, id: count.current}
-
-    count.current++
-
-    addContact(contact)
+      addContact(newContact)
+      count.current++
+      setName("")
+      setCity("")
+    }
   }
 
   return (
@@ -34,12 +38,12 @@ function App() {
         <form onSubmit={handleSubmit} className="contact-form">
           <div className="form-group">
             <label htmlFor={nameId}>Name:</label>
-            <input required type='text' id={nameId} name={nameId} />
+            <input required type='text' id={nameId} name={nameId} value={name} onChange={(event: ChangeEvent<HTMLInputElement>) => setName(event.target.value)} />
           </div>
 
           <div className="form-group">
             <label htmlFor={cityId}>City:</label>
-            <input required type='text' id={cityId} name={cityId} />
+            <input required type='text' id={cityId} name={cityId} value={city} onChange={(event: ChangeEvent<HTMLInputElement>) => setCity(event.target.value)} />
           </div>
 
           <button type='submit' className="btn btn-submit">Add Contact</button>
